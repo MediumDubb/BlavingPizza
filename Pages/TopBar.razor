@@ -1,0 +1,25 @@
+﻿@inject NavigationManager NavManager
+
+<header class="top-bar">
+    <NavLink class="logo" href="@HomePageURI" Match="NavLinkMatch.All">
+        <img src="img/logo.svg" />
+    </NavLink>
+
+    <NavLink class="nav-tab" href="checkout" Match="NavLinkMatch.All">
+        <img src="img/pizza-slice.svg" />
+        <div>Get Pizza</div>
+    </NavLink>
+
+    <NavLink class="nav-tab" href="myorders" Match="NavLinkMatch.All">
+        <img src="img/bike.svg" />
+        <div>My Orders</div>
+    </NavLink>
+</header>
+
+@code {
+    protected string HomePageURI = "";
+    protected override void OnInitialized()
+    {
+        HomePageURI = NavManager.BaseUri;
+    }
+}
